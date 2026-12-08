@@ -650,6 +650,10 @@ function renderGames() {
       document.getElementById("gameMessage").textContent=
         "If this game does not load, its host may block embedded playback.";
 
+          if(url.includes("gamebackup.github.io")){
+        window.open(url,"_blank");
+        return;
+      }
       frame.src=url;
       home.style.display="none";
       screen.style.display="block";
@@ -657,6 +661,7 @@ function renderGames() {
     });
 
     grid.appendChild(button);
+
   });
 
   document.getElementById("noResults").style.display=
