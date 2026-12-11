@@ -610,7 +610,7 @@ const games = [
   ["Moto X3M Halloween", "https://gamebackup.github.io/standalone_games/motox3mspooky/"],
   ["Moto X3M Winter", "https://gamebackup.github.io/standalone_games/motox3mwinter/"],
   ["Herbal Space Program","https://gamebackup.github.io/standalone_games_3/hsp/"],
-  ["GTA Vice City","https://sites.google.com/view/staticquasar931/gm3z/vice-city-grand-theft-auto/"]
+  ["GTA Vice City","https://script.google.com/a/macros/alexschools.org/s/AKfycbxjL1dXRpsB3hVcnPpO9-FkJwFwGMHUo_eOgEOGZLkCwpgizuA1r-9nkuqJVDO5d8XwUA/exec"]
 ];
 
 const grid=document.getElementById("gameGrid");
@@ -634,21 +634,33 @@ function renderGames() {
     button.className="game-card";
     button.textContent=name;
 
-button.addEventListener("click", () => {
-  if (url.includes("sites.google.com")) {
-    window.open(url, "_blank");
-    return;
-  }
+ button.addEventListener("click", () => {
+      if (url.includes("script.google.com") || url.includes("https://google.com")) {
+        const win = window.open("about:blank", "_blank");
+        if (win) {
+          win.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head><title>${name}</title></head>
+            <body style="margin:0;overflow:hidden;background:#000;">
+              <iframe src="${url}" style="border:0;width:100vw;height:100vh;" allowfullscreen></iframe>
+            </body>
+            </html>
+          `);
+          win.document.close();
+        }
+        return;
+      }
 
-  document.getElementById("gameTitle").textContent = name;
-  document.getElementById("gameMessage").textContent =
-    "If this game does not load, its host may block embedded playback.";
+      document.getElementById("gameTitle").textContent = name;
+      document.getElementById("gameMessage").textContent =
+        "If this game does not load, its host may block embedded playback.";
 
-  frame.src = url;
-  home.style.display = "none";
-  screen.style.display = "block";
-  window.scrollTo(0, 0);
-});
+      frame.src = url;
+      home.style.display = "none";
+      screen.style.display = "block";
+      window.scrollTo(0, 0);
+    });
 
 grid.appendChild(button);
 
