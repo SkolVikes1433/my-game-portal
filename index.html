@@ -634,33 +634,24 @@ function renderGames() {
     button.className="game-card";
     button.textContent=name;
 
- button.addEventListener("click", () => {
-      if (url.includes("script.google.com") || url.includes("https://google.com")) {
-        const win = window.open("about:blank", "_blank");
-        if (win) {
-          win.document.write(`
-            <!DOCTYPE html>
-            <html>
-            <head><title>${name}</title></head>
-            <body style="margin:0;overflow:hidden;background:#000;">
-              <iframe src="${url}" style="border:0;width:100vw;height:100vh;" allowfullscreen></iframe>
-            </body>
-            </html>
-          `);
-          win.document.close();
-        }
-        return;
-      }
-
-      document.getElementById("gameTitle").textContent = name;
-      document.getElementById("gameMessage").textContent =
-        "If this game does not load, its host may block embedded playback.";
-
-      frame.src = url;
-      home.style.display = "none";
-      screen.style.display = "block";
-      window.scrollTo(0, 0);
-    });
+button.addEventListener("click", () => {
+  const win = window.open("about:blank", "_blank");
+  if (win) {
+    win.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>${name}</title>
+        <link rel="icon" href="${document.getElementById("tabIcon").href}">
+      </head>
+      <body style="margin:0;overflow:hidden;background:#000;">
+        <iframe src="${url}" allow="fullscreen; autoplay; gamepad" allowfullscreen style="border:0;width:100vw;height:100vh;"></iframe>
+      </body>
+      </html>
+    `);
+    win.document.close();
+  }
+});
 
 grid.appendChild(button);
 
