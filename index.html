@@ -634,18 +634,23 @@ function renderGames() {
     button.className="game-card";
     button.textContent=name;
 
-    button.addEventListener("click",()=>{
-      document.getElementById("gameTitle").textContent=name;
-      document.getElementById("gameMessage").textContent=
-        "If this game does not load, its host may block embedded playback.";
+button.addEventListener("click", () => {
+  if (url.includes("https://google.com")) {
+    window.open(url, "_blank");
+    return;
+  }
 
-      frame.src=url;
-      home.style.display="none";
-      screen.style.display="block";
-      window.scrollTo(0,0);
-    });
+  document.getElementById("gameTitle").textContent = name;
+  document.getElementById("gameMessage").textContent =
+    "If this game does not load, its host may block embedded playback.";
 
-    grid.appendChild(button);
+  frame.src = url;
+  home.style.display = "none";
+  screen.style.display = "block";
+  window.scrollTo(0, 0);
+});
+
+grid.appendChild(button);
 
   });
 
