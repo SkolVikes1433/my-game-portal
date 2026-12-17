@@ -527,15 +527,21 @@ input:focus-visible {
 </head>
 
 <body>
+
+<!-- Christmas snow overlay -->
+<div id="snow" aria-hidden="true"></div>
+
 <header>
-  <a class="brand glitch-target"
-     data-text="VOID NETWORK V6"
-     href="./index.html">VOID NETWORK V6</a>
+  <a class="brand" href="./index.html">VOID NETWORK V6</a>
 
   <nav>
     <a href="./index.html">Games</a>
     <a href="./settings.html">Tab Settings</a>
     <a href="./movies.html">Movies</a>
+    
+    <button id="christmasToggle" type="button">
+  🎄 Christmas Theme
+</button>
   </nav>
 </header>
 
@@ -903,7 +909,74 @@ document.getElementById("unloadCacheButton").addEventListener("click",async()=>{
   }
 });
 
-renderGames();
+
+  /* CHRISTMAS THEME SYSTEM */
+ /* CHRISTMAS THEME SYSTEM */
+
+const christmasToggle =
+  document.getElementById("christmasToggle");
+
+function setChristmasTheme(enabled) {
+  document.body.classList.toggle(
+    "christmas-theme",
+    enabled
+  );
+
+  christmasToggle.textContent = enabled
+    ? "❄️ Turn Christmas Off"
+    : "🎄 Christmas Theme";
+
+  try {
+    localStorage.setItem(
+      "christmasTheme",
+      String(enabled)
+    );
+  } catch (error) {
+    console.warn("Theme preference could not be saved.");
+  }
+}
+
+christmasToggle.addEventListener("click", () => {
+  const enabled =
+    !document.body.classList.contains("christmas-theme");
+
+  setChristmasTheme(enabled);
+});
+
+/* Restore saved theme */
+let savedChristmas = false;
+
+try {
+  savedChristmas =
+    localStorage.getItem("christmasTheme") === "true";
+} catch (error) {}
+
+setChristmasTheme(savedChristmas);
+
+/* SNOW GENERATOR */
+
+const snowContainer = document.getElementById("snow");
+
+for (let i = 0; i < 55; i++) {
+  const flake = document.createElement("span");
+
+  flake.className = "snowflake";
+  flake.textContent = "❄";
+
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize =
+    (Math.random() * 12 + 8) + "px";
+
+  flake.style.animationDuration =
+    (Math.random() * 8 + 7) + "s";
+
+  flake.style.animationDelay =
+    (Math.random() * -15) + "s";
+
+  snowContainer.appendChild(flake);
+}
+
+  renderGames();
 </script>
 </body>
 </html>
