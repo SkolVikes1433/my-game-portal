@@ -23,45 +23,64 @@
   --muted:#9badc4;
   --border:#183b60;
 }
+
 /* OPTIONAL CHRISTMAS THEME */
 body.christmas-theme {
-  --bg:#07130e;
-  --panel:#102319;
-  --blue:#168b45;
-  --cyan:#35e879;
-  --pink:#ff4545;
-  --text:#f1fff4;
-  --muted:#c4ddca;
-  --border:#276b40;
+  --bg: #07130e;
+  --panel: #102319;
+  --blue: #168b45;
+  --cyan: #35e879;
+  --pink: #ff4545;
+  --text: #f1fff4;
+  --muted: #c4ddca;
+  --border: #276b40;
 
   background:
-    radial-gradient(ellipse at top,#173d29 0%,transparent 65%),
-    linear-gradient(180deg,#07130e,#050b08);
-  background-attachment:fixed;
+    radial-gradient(
+      ellipse at top,
+      #173d29 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #07130e,
+      #050b08
+    );
+
+  background-attachment: fixed;
 }
 
 body.christmas-theme header {
-  background:#091b11;
+  background: #091b11;
 }
 
 body.christmas-theme .hero {
-  background:linear-gradient(145deg,#12351f,#09150e);
+  background: linear-gradient(
+    145deg,
+    #12351f,
+    #09150e
+  );
 }
 
 body.christmas-theme #offlinePlay {
-  background:linear-gradient(145deg,#102b1a,#09150e);
+  background: linear-gradient(
+    145deg,
+    #102b1a,
+    #09150e
+  );
 }
 
 body.christmas-theme .game-card {
-  background:#102319;
+  background: #102319;
 }
 
 body.christmas-theme nav a:hover,
 body.christmas-theme .btn:hover,
 body.christmas-theme .offline-btn:hover {
-  border-color:#ff4545;
-  box-shadow:0 0 14px #ff454550;
+  border-color: #ff4545;
+  box-shadow: 0 0 14px #ff454550;
 }
+
 
 /* Christmas toggle button */
 #christmasToggle {
