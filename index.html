@@ -26,9 +26,10 @@
 
 /* OPTIONAL CHRISTMAS THEME — EVERGREEN FOREST */
 
+/* CHRISTMAS EVERGREEN FOREST BACKGROUND */
 body.christmas-theme {
   --bg: #07130e;
-  --panel: rgba(10, 30, 18, 0.88);
+  --panel: #102319;
   --blue: #168b45;
   --cyan: #35e879;
   --pink: #ff4545;
@@ -36,57 +37,34 @@ body.christmas-theme {
   --muted: #c4ddca;
   --border: #276b40;
 
-  background:
+  background-color: #07130e;
+  background-image:
     linear-gradient(
-      rgba(3, 12, 7, 0.18),
-      rgba(3, 12, 7, 0.30)
+      rgba(3, 10, 8, 0.20),
+      rgba(3, 10, 8, 0.35)
     ),
-    url("./evergreen-background.webp");
+    url("./christmas-forest.png");
 
   background-size: cover;
-  background-position: center center;
+  background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
-/* HEADER */
 body.christmas-theme header {
-  background: rgba(5, 20, 12, 0.88);
-  backdrop-filter: blur(4px);
+  background: rgba(5, 20, 12, 0.85);
 }
 
-/* WELCOME HERO */
 body.christmas-theme .hero {
-  background: rgba(10, 35, 20, 0.72);
-  backdrop-filter: blur(3px);
+  background: rgba(10, 35, 20, 0.70);
 }
 
-/* GAME CARDS */
-body.christmas-theme .game-card {
-  background: rgba(12, 35, 21, 0.88);
-}
-
-/* SEARCH */
-body.christmas-theme #search {
-  background: rgba(5, 15, 10, 0.88);
-}
-
-/* OFFLINE PLAY */
 body.christmas-theme #offlinePlay {
-  background: rgba(10, 30, 18, 0.88);
+  background: rgba(10, 35, 20, 0.85);
 }
 
-/* HOVER EFFECTS */
-body.christmas-theme nav a:hover,
-body.christmas-theme .btn:hover,
-body.christmas-theme .offline-btn:hover {
-  border-color: #ff4545;
-  box-shadow: 0 0 14px #ff454550;
-}
-
-/* FOOTER */
-body.christmas-theme footer {
-  background: rgba(5, 20, 12, 0.75);
+body.christmas-theme .game-card {
+  background: rgba(10, 35, 20, 0.85);
 }
 
 
