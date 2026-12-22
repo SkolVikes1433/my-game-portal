@@ -528,10 +528,219 @@ input:focus-visible {
     transition:none!important;
   }
 }
+
+/* VOID NETWORK CALCULATOR LOCK */
+
+#calculatorLock {
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  background:#05070b;
+  font-family:'Rajdhani',sans-serif;
+}
+
+.calc-box {
+  width:100%;
+  max-width:390px;
+  padding:22px;
+  background:#0b111b;
+  border:1px solid #168cff;
+  border-radius:14px;
+  box-shadow:0 0 30px #168cff55;
+}
+
+.calc-brand {
+  text-align:center;
+  font:23px 'Black Ops One',cursive;
+  margin-bottom:18px;
+}
+
+.calc-display {
+  width:100%;
+  height:70px;
+  margin-bottom:15px;
+  padding:12px;
+  background:#05070b;
+  color:#00e5ff;
+  border:1px solid #183b60;
+  border-radius:8px;
+  font:28px 'Rajdhani',sans-serif;
+  text-align:right;
+}
+
+.calc-mode {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+  color:#9badc4;
+}
+
+.calc-mode button {
+  padding:8px 12px;
+  background:#101d2d;
+  color:white;
+  border:1px solid #168cff;
+  border-radius:7px;
+  font:700 15px 'Rajdhani',sans-serif;
+  cursor:pointer;
+}
+
+.calc-mode button.active {
+  background:#0875d1;
+  border-color:#00e5ff;
+}
+
+.calc-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+}
+
+.calc-key {
+  min-height:58px;
+  background:#101d2d;
+  color:#eaf3ff;
+  border:1px solid #183b60;
+  border-radius:8px;
+  font:700 22px 'Rajdhani',sans-serif;
+  cursor:pointer;
+}
+
+.calc-key:hover {
+  background:#153552;
+  border-color:#00e5ff;
+}
+
+.calc-key.operator {
+  color:#00e5ff;
+}
+
+.calc-key.equal {
+  background:#0875d1;
+}
+
+.calc-key.clear {
+  color:#ff4545;
+}
+
+#calcMessage {
+  min-height:22px;
+  color:#ff4545;
+  text-align:center;
+}
+
+.calc-footer {
+  color:#52677f;
+  text-align:center;
+  font-size:12px;
+}
+/* SECRET DOT UNDER UNLOCK */
+#secretButton {
+  display: block;
+  margin: 3px auto 0;
+  padding: 0;
+  width: 20px;
+  height: 15px;
+  background: transparent;
+  border: none;
+  color: #52677f;
+  font-size: 12px;
+  line-height: 15px;
+  cursor: pointer;
+  text-align: center;
+}
+
+#secretButton:hover {
+  color: #00e5ff;
+  text-shadow: 0 0 8px #00e5ff;
+}
 </style>
 </head>
 
 <body>
+  <!-- VOID NETWORK CALCULATOR LOCK -->
+<div id="calculatorLock">
+  <div class="calc-box">
+    <div class="calc-brand">VOID NETWORK</div>
+
+    <div class="calc-mode">
+      <span id="calcMode">CALCULATOR</span>
+      <button type="button" id="codeMode">CODE</button>
+    </div>
+
+    <input
+      id="calcDisplay"
+      class="calc-display"
+      type="text"
+      value="0"
+      readonly
+      aria-label="Calculator display"
+    >
+
+    <div class="calc-grid">
+      <button class="calc-key clear" data-key="C">C</button>
+      <button class="calc-key" data-key="(">(</button>
+      <button class="calc-key" data-key=")">)</button>
+      <button class="calc-key operator" data-key="/">÷</button>
+
+      <button class="calc-key" data-key="7">7</button>
+      <button class="calc-key" data-key="8">8</button>
+      <button class="calc-key" data-key="9">9</button>
+      <button class="calc-key operator" data-key="*">×</button>
+
+      <button class="calc-key" data-key="4">4</button>
+      <button class="calc-key" data-key="5">5</button>
+      <button class="calc-key" data-key="6">6</button>
+      <button class="calc-key operator" data-key="-">−</button>
+
+      <button class="calc-key" data-key="1">1</button>
+      <button class="calc-key" data-key="2">2</button>
+      <button class="calc-key" data-key="3">3</button>
+      <button class="calc-key operator" data-key="+">+</button>
+
+      <button class="calc-key" data-key="0">0</button>
+      <button class="calc-key" data-key=".">.</button>
+      <button class="calc-key equal" data-key="=">=</button>
+      <button class="calc-key" id="unlockButton">UNLOCK</button>
+    </div>
+
+    <p id="calcMessage"></p>
+    <p class="calc-footer">VOID NETWORK ACCESS SYSTEM</p>
+<button id="secretButton" type="button" aria-label="Secret access">
+  •
+</button>
+  </div>
+</div>
+
+<!-- SECRET EASTER EGG PAGE -->
+<div id="secretPage" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000000;
+  background:#05070b;
+  color:#00e5ff;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-family:Rajdhani,sans-serif;
+">
+  <h1 style="font-family:'Black Ops One',cursive;">
+    LOOK AT THE URL
+  </h1>
+
+  <p>VOID NETWORK // SECRET ACCESS</p>
+
+  <button id="secretBack" class="btn">
+    ← BACK TO CALCULATOR
+  </button>
+</div>
 
 <!-- Christmas snow overlay -->
 <div id="snow" aria-hidden="true"></div>
@@ -981,7 +1190,116 @@ for (let i = 0; i < 55; i++) {
 
   snowContainer.appendChild(flake);
 }
+/* VOID NETWORK CALCULATOR SYSTEM */
 
+const calculatorLock = document.getElementById("calculatorLock");
+const calcDisplay = document.getElementById("calcDisplay");
+const calcMessage = document.getElementById("calcMessage");
+const codeMode = document.getElementById("codeMode");
+const calcMode = document.getElementById("calcMode");
+const unlockButton = document.getElementById("unlockButton");
+
+let currentMode = "calculator";
+let expression = "0";
+
+const ACCESS_CODE = "1433";
+
+document.querySelectorAll(".calc-key[data-key]").forEach(button => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.key;
+
+   if (currentMode === "code") {
+  if (/^[0-9]$/.test(key)) {
+    expression = expression === "0"
+      ? key
+      : expression + key;
+    calcDisplay.value = expression;
+    calcMessage.textContent = "";
+  } else if (key === "C") {
+    expression = "0";
+    calcDisplay.value = "0";
+  }
+  return;
+}
+
+    if (key === "C") {
+      expression = "0";
+    } else if (key === "=") {
+      try {
+        if (!/^[0-9+\-*/().\s]+$/.test(expression)) {
+          throw new Error("Invalid");
+        }
+
+        const result = Function(
+          '"use strict"; return (' + expression + ')'
+        )();
+
+        if (!Number.isFinite(result)) {
+          throw new Error("Invalid");
+        }
+
+        expression = String(result);
+      } catch {
+        expression = "0";
+        calcMessage.textContent = "Invalid calculation";
+      }
+    } else {
+      expression = expression === "0" ? key : expression + key;
+    }
+
+    calcDisplay.value = expression;
+  });
+});
+
+codeMode.addEventListener("click", () => {
+  currentMode = currentMode === "calculator" ? "code" : "calculator";
+
+  calcMode.textContent =
+    currentMode === "code" ? "ENTER ACCESS CODE" : "CALCULATOR";
+
+  codeMode.textContent =
+    currentMode === "code" ? "CALC" : "CODE";
+
+  expression = "0";
+  calcDisplay.value = "0";
+  calcMessage.textContent = "";
+});
+
+unlockButton.addEventListener("click", () => {
+  if (currentMode !== "code") {
+    calcMessage.textContent = "Switch to CODE mode first.";
+    return;
+  }
+
+  if (expression === ACCESS_CODE) {
+    calculatorLock.remove();
+    sessionStorage.setItem("voidUnlocked", "true");
+  } else {
+    calcMessage.textContent = "INCORRECT ACCESS CODE";
+    expression = "0";
+    calcDisplay.value = "0";
+  }
+});
+
+/* Keep the lock after navigation until refresh */
+if (sessionStorage.getItem("voidUnlocked") === "true") {
+  calculatorLock.remove();
+}
+  // VOID NETWORK SECRET PAGE
+const secretPage = document.getElementById("secretPage");
+
+document.getElementById("secretButton").addEventListener("click", () => {
+  history.pushState({secret:true}, "", "?1433");
+  secretPage.style.display = "flex";
+});
+
+document.getElementById("secretBack").addEventListener("click", () => {
+  history.back();
+});
+
+window.addEventListener("popstate", () => {
+  secretPage.style.display = "none";
+});
   renderGames();
 </script>
 </body>
